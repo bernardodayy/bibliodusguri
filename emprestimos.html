@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empréstimos - BIBLIODUSGURI</title>
+  <!-- Fonte Poppins do Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 BIBLIODUSGURI</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="acervo.html">Acervo</a>
+      <a href="emprestimos.html" class="ativo">Empréstimos</a>
+      <a href="ranking.html">Ranking</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="caixa">
+      <h2>Emprestar livro</h2>
+      <form id="form-emprestimo">
+        <label for="livro-emprestar">Livro (só aparecem os disponíveis)</label>
+        <select id="livro-emprestar"></select>
+
+        <label for="aluno">Nome do aluno</label>
+        <input id="aluno" type="text">
+
+        <button type="submit">Emprestar</button>
+      </form>
+      <p class="dica">O prazo de devolução é de 7 dias.</p>
+    </div>
+
+    <div class="caixa">
+      <h2>Livros emprestados</h2>
+      <p class="dica">Os atrasados aparecem primeiro, em vermelho.</p>
+      <table>
+        <thead>
+          <tr><th>Livro</th><th>Aluno</th><th>Emprestado em</th><th>Devolver até</th><th></th></tr>
+        </thead>
+        <tbody id="tabela-emprestados"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    BIBLIODUSGURI · Sistema de biblioteca escolar · 2026
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

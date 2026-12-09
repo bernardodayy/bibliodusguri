@@ -1,30 +1,41 @@
-/* Rolagem suave ao clicar nos links do menu */
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   background: #f6f5fa;
   color: #1f1c2e;
 }
 
+/* Logo à esquerda e menu à direita, na mesma linha */
 header {
-  background: #8b2d91;
+  background: linear-gradient(90deg, #8b2d91, #5b2a86);
   color: white;
-  padding: 16px 24px;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 header h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 nav a {
   color: white;
-  margin-right: 16px;
   text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background 0.2s;
 }
 
 main {
@@ -84,7 +95,14 @@ td button {
 }
 
 nav a:hover {
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Página atual fica destacada no menu */
+nav a.ativo {
+  background: white;
+  color: #8b2d91;
+  font-weight: 600;
 }
 
 /* Etiquetas coloridas da situação */
@@ -139,4 +157,318 @@ nav a:hover {
   .cartoes {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* ---------- Hover ---------- */
+button:hover {
+  background: #6e2373;
+}
+
+tbody tr:hover {
+  background: #f6f5fa;
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #6b6780;
+  font-size: 14px;
+}
+
+/* Contador da pesquisa */
+#contador {
+  color: #6b6780;
+  font-size: 14px;
+}
+
+/* Links do conteúdo na cor do site */
+main a {
+  color: #8b2d91;
+  font-weight: bold;
+}
+
+/* Texto de ajuda menor e cinza */
+.dica {
+  color: #6b6780;
+  font-size: 14px;
+}
+
+/* Lista de livros da página de empréstimos ocupa a largura toda */
+#livro-emprestar {
+  width: 100%;
+}
+
+/* ---------- Busca na internet ---------- */
+.busca-internet {
+  background: #f4e8f5;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+/* Campo e botão na mesma linha */
+.linha-busca {
+  display: flex;
+  gap: 8px;
+}
+
+.linha-busca input {
+  margin: 4px 0;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  background: white;
+  color: #1f1c2e;
+  border: 1px solid #e0deea;
+  text-align: left;
+}
+
+.resultado:hover {
+  background: #f6f5fa;
+  border-color: #8b2d91;
+}
+
+/* ---------- Capas ---------- */
+.capa-resultado,
+.capa-tabela,
+.capa-grande {
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.capa-resultado {
+  width: 50px;
+  height: 75px;
+}
+
+.capa-tabela {
+  width: 32px;
+  height: 48px;
+}
+
+.capa-grande {
+  width: 110px;
+  height: 165px;
+  margin-bottom: 12px;
+}
+
+/* Livro sem capa: um quadrinho com o emoji no meio */
+.sem-capa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4e8f5;
+  box-shadow: none;
+  font-size: 22px;
+}
+
+/* Capa e título lado a lado na tabela */
+.titulo-capa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- Mensagens na tela ---------- */
+#mensagens {
+  position: fixed;     /* fica parada no canto mesmo rolando a página */
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.mensagem {
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: aparecer 0.3s ease-out;
+}
+
+.msg-sucesso { background: #1e7a3c; }
+.msg-erro    { background: #b3261e; }
+.msg-aviso   { background: #b07a00; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ---------- Ranking ---------- */
+#podio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.lugar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  background: #f4e8f5;
+  border-radius: 8px;
+  padding: 14px 8px;
+}
+
+/* 1º lugar no meio e mais alto, como um pódio */
+.lugar-1 { order: 2; padding-top: 28px; border: 2px solid #f0c35a; }
+.lugar-2 { order: 1; }
+.lugar-3 { order: 3; }
+
+.medalha {
+  font-size: 32px;
+}
+
+.capa-podio {
+  width: 70px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.linha-ranking {
+  display: grid;
+  grid-template-columns: 1fr 2fr 40px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.barra {
+  background: #f4e8f5;
+  height: 14px;
+  border-radius: 10px;
+}
+
+.preenchido {
+  display: block;
+  height: 100%;
+  background: #8b2d91;
+  border-radius: 10px;
+}
+
+.vezes {
+  font-weight: 600;
+  color: #8b2d91;
+}
+
+/* No celular, o pódio vira uma coluna */
+@media (max-width: 600px) {
+  #podio {
+    grid-template-columns: 1fr;
+  }
+  .lugar-1, .lugar-2, .lugar-3 {
+    order: 0;
+  }
+}
+
+/* Campos e botões usam a mesma fonte da página */
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Título "Livros" e botão das capas na mesma linha */
+.titulo-livros {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Login e janelas ---------- */
+.barra-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e0deea;
+  border-left: 4px solid #8b2d91;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+}
+
+/* fieldset sem a borda padrão do navegador */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cadastro bloqueado fica apagadinho */
+fieldset:disabled {
+  opacity: 0.5;
+}
+
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Fundo escuro atrás da janela */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+.botoes-janela {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button.secundario {
+  background: #e0deea;
+  color: #1f1c2e;
+}
+
+button.secundario:hover {
+  background: #cfcbe0;
+}
+
+button.perigo {
+  background: #b3261e;
+}
+
+button.perigo:hover {
+  background: #8c1d17;
+}
+
+.texto-erro {
+  color: #b3261e;
+  font-weight: 600;
+  min-height: 1em;
 }

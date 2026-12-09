@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIBLIODUSGURI</title>
+  <title>Início - BIBLIODUSGURI</title>
+  <!-- Fonte Poppins do Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,31 +13,20 @@
   <header>
     <h1>📚 BIBLIODUSGURI</h1>
     <nav>
-      <a href="#cadastro">Cadastrar</a>
-      <a href="#resumo-caixa">Resumo</a>
-      <a href="#livros">Livros</a>
-      <a href="#ranking-caixa">Ranking</a>
+      <a href="index.html" class="ativo">Início</a>
+      <a href="acervo.html">Acervo</a>
+      <a href="emprestimos.html">Empréstimos</a>
+      <a href="ranking.html">Ranking</a>
     </nav>
   </header>
 
   <main>
-    <div class="caixa" id="cadastro">
-      <h2>Cadastrar livro</h2>
-      <form id="form-cadastro">
-        <label for="titulo">Título</label>
-        <input id="titulo" type="text">
-
-        <label for="autor">Autor</label>
-        <input id="autor" type="text">
-
-        <label for="ano">Ano</label>
-        <input id="ano" type="number">
-
-        <button type="submit">Cadastrar</button>
-      </form>
+    <div class="caixa">
+      <h2>Bem-vindo!</h2>
+      <p>Sistema da biblioteca da escola: cadastre livros, registre empréstimos e veja os mais lidos.</p>
     </div>
 
-    <div class="caixa" id="resumo-caixa">
+    <div class="caixa">
       <h2>Resumo</h2>
       <div class="cartoes">
         <div class="cartao">
@@ -57,32 +48,17 @@
       </div>
     </div>
 
-    <div class="caixa" id="livros">
-      <h2>Livros</h2>
-
-      <label for="busca">Pesquisar</label>
-      <input id="busca" type="text" placeholder="Título ou autor">
-
-      <label for="filtro">Mostrar</label>
-      <select id="filtro">
-        <option value="todos">Todos</option>
-        <option value="disponiveis">Disponíveis</option>
-        <option value="atrasados">Atrasados</option>
-      </select>
-
-      <table>
-        <thead>
-          <tr><th>Título</th><th>Autor</th><th>Ano</th><th>Situação</th><th>Ações</th></tr>
-        </thead>
-        <tbody id="tabela"></tbody>
-      </table>
-    </div>
-
-    <div class="caixa" id="ranking-caixa">
-      <h2>Ranking</h2>
-      <ol id="ranking"></ol>
+    <div class="caixa">
+      <h2>Atalhos</h2>
+      <p><a href="acervo.html">Ver e cadastrar livros →</a></p>
+      <p><a href="emprestimos.html">Emprestar e devolver livros →</a></p>
+      <p><a href="ranking.html">Ver os livros mais emprestados →</a></p>
     </div>
   </main>
+
+  <footer>
+    BIBLIODUSGURI · Sistema de biblioteca escolar · 2026
+  </footer>
 
   <script src="script.js"></script>
 

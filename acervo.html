@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acervo - BIBLIODUSGURI</title>
+  <!-- Fonte Poppins do Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 BIBLIODUSGURI</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="acervo.html" class="ativo">Acervo</a>
+      <a href="emprestimos.html">Empréstimos</a>
+      <a href="ranking.html">Ranking</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Barra do administrador: mostra se está logado e o botão Entrar/Sair -->
+    <div class="barra-admin">
+      <span id="status-login"></span>
+      <button type="button" id="botao-login">Entrar como admin</button>
+    </div>
+
+    <div class="caixa">
+      <h2>Cadastrar livro</h2>
+
+      <!-- fieldset desligado (disabled) bloqueia todos os campos de uma vez quando não há login -->
+      <fieldset id="area-cadastro">
+
+      <!-- Busca na internet: preenche o formulário sozinho -->
+      <div class="busca-internet">
+        <label for="termo-internet">Buscar o livro na internet (opcional)</label>
+        <div class="linha-busca">
+          <input id="termo-internet" type="text" placeholder="Ex.: vidas secas">
+          <button type="button" id="botao-buscar">Buscar</button>
+        </div>
+        <div id="resultados"></div>
+      </div>
+
+      <div id="previa-capa"></div>
+
+      <form id="form-cadastro">
+        <label for="titulo">Título</label>
+        <input id="titulo" type="text">
+
+        <label for="autor">Autor</label>
+        <input id="autor" type="text">
+
+        <label for="ano">Ano</label>
+        <input id="ano" type="number">
+
+        <label for="paginas">Número de páginas (opcional)</label>
+        <input id="paginas" type="number">
+
+        <label for="localizacao">Localização na estante (opcional)</label>
+        <input id="localizacao" type="text" placeholder="Ex.: Estante B, prateleira 2">
+
+        <button type="submit">Cadastrar</button>
+      </form>
+      </fieldset>
+    </div>
+
+    <div class="caixa">
+      <div class="titulo-livros">
+        <h2>Livros</h2>
+        <button type="button" id="botao-capas">🖼️ Buscar capas que faltam</button>
+      </div>
+
+      <label for="busca">Pesquisar</label>
+      <input id="busca" type="text" placeholder="Título ou autor">
+
+      <label for="filtro">Mostrar</label>
+      <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="disponiveis">Disponíveis</option>
+        <option value="atrasados">Atrasados</option>
+      </select>
+
+      <p id="contador"></p>
+
+      <table>
+        <thead>
+          <tr><th>Título</th><th>Autor</th><th>Ano</th><th>Situação</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="tabela"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- ---------- JANELAS (dialog) ---------- -->
+
+  <!-- Login do administrador -->
+  <dialog id="janela-login">
+    <form id="form-login">
+      <h2>🔒 Entrar como administrador</h2>
+      <label for="usuario">Usuário</label>
+      <input id="usuario" type="text">
+
+      <label for="senha">Senha</label>
+      <input id="senha" type="password">
+
+      <p id="erro-login" class="texto-erro"></p>
+
+      <div class="botoes-janela">
+        <button type="button" class="secundario" onclick="document.getElementById('janela-login').close()">Cancelar</button>
+        <button type="submit">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Editar livro -->
+  <dialog id="janela-editar">
+    <form id="form-editar">
+      <h2>Editar livro</h2>
+      <label for="editar-titulo">Título</label>
+      <input id="editar-titulo" type="text">
+
+      <label for="editar-autor">Autor</label>
+      <input id="editar-autor" type="text">
+
+      <label for="editar-ano">Ano</label>
+      <input id="editar-ano" type="number">
+
+      <label for="editar-paginas">Número de páginas</label>
+      <input id="editar-paginas" type="number">
+
+      <label for="editar-localizacao">Localização na estante</label>
+      <input id="editar-localizacao" type="text">
+
+      <p id="erro-editar" class="texto-erro"></p>
+
+      <div class="botoes-janela">
+        <button type="button" class="secundario" onclick="document.getElementById('janela-editar').close()">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmar remoção -->
+  <dialog id="janela-remover">
+    <h2>Remover livro</h2>
+    <p id="texto-remover"></p>
+    <div class="botoes-janela">
+      <button type="button" class="secundario" onclick="document.getElementById('janela-remover').close()">Cancelar</button>
+      <button type="button" id="confirmar-remover" class="perigo">Remover</button>
+    </div>
+  </dialog>
+
+  <footer>
+    BIBLIODUSGURI · Sistema de biblioteca escolar · 2026
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
